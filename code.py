@@ -161,16 +161,22 @@ accuracy = np.squeeze(
 print(f"Neural Network Accuracy: {accuracy}%")
 
 #experimenting with different hidden layer sizes
-plt.figure(figsize=(16, 32))
 hidden_layer_sizes = [1, 2, 3, 4, 5, 20, 50]
-for i, n_h in enumerate(hidden_layer_sizes):
-    plt.subplot(5, 2, i + 1)
-    plt.title(f"Hidden Layer of size {n_h}")
-    parameters = nn_model(X, Y, n_h, 1.2, num_iterations=5000)
-    plot_decision_boundary(lambda x: predict(parameters, x.T), X, Y)
-    predictions = predict(parameters, X)
-    accuracy = np.squeeze((np.dot(Y, predictions.T) + np.dot(1 - Y, 1 - predictions.T))/ Y.size * 100)
-    print(f"Accuracy for {n_h} hidden units: {accuracy} %")
-plt.tight_layout()
-plt.show()
 
+for n_h in hidden_layer_sizes:
+    plt.figure(figsize=(8, 6))
+
+    parameters = nn_model(X, Y, n_h, 1.2, num_iterations=5000)
+
+    plot_decision_boundary(lambda x: predict(parameters, x.T), X, Y)
+
+    plt.title(f"Decision Boundary with {n_h} Hidden Units")
+    plt.gca().set_aspect('equal', adjustable='box')
+    plt.show()
+
+    predictions = predict(parameters, X)
+    accuracy = np.squeeze(
+        (np.dot(Y, predictions.T) + np.dot(1 - Y, 1 - predictions.T)) / Y.size * 100
+    )
+
+    print(f"Accuracy with {n_h} hidden units: {accuracy}%")
